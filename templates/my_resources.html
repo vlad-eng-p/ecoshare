@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EcoShare - Resursele Mele</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">EcoShare</a>
+            <div class="navbar-nav ms-auto">
+                <a href="{% url 'home' %}" class="nav-link text-white">Înapoi la Hartă</a>
+                <a href="{% url 'dashboard' %}" class="nav-link text-white">Dashboard</a>
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-sm ms-2 px-3">Log out</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Obiectele mele postate</h1>
+            <a href="{% url 'add_resource' %}" class="btn btn-success">+ Adaugă Obiect Nou</a>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="row">
+            {% for item in resources %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.name }}" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ item.name }}</h5>
+                        <p class="badge bg-info text-dark">{{ item.category }}</p>
+                        <p class="card-text text-truncate">{{ item.description }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 d-flex justify-content-between">
+                        <span class="text-muted small">ID: #{{ item.id }}</span>
+                        <a href="{% url 'delete_resource' item.id %}"
+                           class="btn btn-sm btn-outline-danger"
+                           onclick="return confirm('Ești sigur că vrei să ștergi acest obiect?')">
+                           Șterge
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-light text-center border p-5">
+                    <p class="text-muted">Nu ai postat niciun obiect încă.</p>
+                    <a href="{% url 'add_resource' %}" class="btn btn-primary">Pune primul tău obiect pe hartă</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
